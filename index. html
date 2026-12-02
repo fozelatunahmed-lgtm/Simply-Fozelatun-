@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080510">
+<title>Fozelatun Ahmed | Simply Fozelatun</title>
+<style>
+:root{--bg:#080510;--bg2:#11091d;--panel:#1b102a;--purple:#7540a8;--violet:#a66fe0;--lav:#ddc7ff;--white:#f6f0ff;--muted:#bcaecc;--line:rgba(221,199,255,.19)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;color:var(--white);font-family:Georgia,"Times New Roman",serif;line-height:1.75;background:radial-gradient(ellipse at 50% -15%,rgba(117,64,168,.28),transparent 45%),linear-gradient(180deg,#080510,#10091b 60%,#080510)}
+a{color:inherit;text-decoration:none}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#e9d9ff;border-radius:50%;box-shadow:0 0 9px #bd8cf2;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.7)}to{opacity:.85;transform:scale(1.5)}}
+header{height:72px;position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);background:rgba(8,5,16,.86);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.brand{font: .75rem Arial,sans-serif;letter-spacing:.18em;color:var(--lav)}
+nav{display:flex;gap:25px;font: .7rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav a:hover{color:var(--lav)}
+.menu{display:none;background:transparent;border:1px solid var(--line);color:var(--lav);padding:7px 12px;border-radius:22px}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 22px 85px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:min(72vw,650px);aspect-ratio:1;border:1px solid rgba(221,199,255,.13);border-radius:50%;box-shadow:inset 0 0 70px rgba(117,64,168,.06),0 0 75px rgba(117,64,168,.07);pointer-events:none}
+.hero:after{width:min(54vw,490px);border-style:dashed;opacity:.55;animation:spin 55s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-content{position:relative;max-width:820px}
+.eyebrow,.section-no{font: .67rem Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--violet)}
+.hero h1{font-size:clamp(2.8rem,8.5vw,6.7rem);line-height:1.03;font-weight:400;letter-spacing:-.04em;margin:24px 0 12px}
+.hero h1 em{color:var(--lav);font-weight:400;text-shadow:0 0 30px rgba(166,111,224,.45)}
+.tagline{font: .9rem Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--lav);margin-top:20px}
+.hero p{max-width:600px;margin:25px auto 0;color:var(--muted);font-size:1.08rem}
+.enter{display:inline-block;margin-top:35px;padding:12px 25px;border:1px solid rgba(221,199,255,.5);border-radius:30px;font: .7rem Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:.3s}
+.enter:hover{background:var(--lav);color:#10091b;box-shadow:0 0 30px rgba(166,111,224,.35)}
+.scroll{position:absolute;bottom:25px;font: .62rem Arial,sans-serif;letter-spacing:.24em;color:#9585a8}
+main{width:min(950px,calc(100% - 38px));margin:auto}
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:400;line-height:1.15;margin:12px 0 18px}
+.intro{color:var(--muted);max-width:720px}
+.home-note{padding:28px 30px;margin-top:28px;border-left:2px solid var(--violet);background:linear-gradient(100deg,rgba(117,64,168,.17),rgba(117,64,168,.025));font-size:1.12rem;color:#eee4ff}
+.accordion-list{display:grid;gap:15px;margin-top:32px}
+details{border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,rgba(35,21,54,.95),rgba(15,9,25,.95));overflow:hidden;transition:.3s}
+details[open]{border-color:rgba(221,199,255,.48);box-shadow:0 12px 36px rgba(0,0,0,.18),0 0 24px rgba(117,64,168,.09)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 25px;color:var(--white);font-size:1.28rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font:1.2rem Arial,sans-serif;color:var(--lav);transition:transform .25s}
+details[open] summary:after{content:"−"}
+.summary-left{display:flex;align-items:center;gap:16px}
+.index{font: .65rem Arial,sans-serif;letter-spacing:.15em;color:var(--violet)}
+.hint{display:block;font: .65rem Arial,sans-serif;letter-spacing:.08em;color:#a99ab9;margin-top:3px}
+.content{padding:0 25px 25px 62px;color:var(--muted);animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.content p{margin:7px 0}
+.content strong{color:var(--lav);font-weight:400}
+.content ul{margin:8px 0;padding-left:20px}
+.closing{text-align:center;padding:100px 0 110px}
+.closing .home-note{max-width:740px;margin:28px auto 0;text-align:center;border:1px solid var(--line);border-left:2px solid var(--violet);border-radius:8px}
+footer{text-align:center;padding:38px 18px;border-top:1px solid var(--line);color:var(--muted);font: .75rem Arial,sans-serif;letter-spacing:.08em}
+footer strong{display:block;color:var(--lav);font:1.15rem Georgia,serif;letter-spacing:.16em;margin-bottom:8px}
+@media(max-width:650px){header{height:64px}nav{display:none;position:absolute;top:63px;left:0;right:0;padding:20px;background:rgba(8,5,16,.98);border-bottom:1px solid var(--line);flex-direction:column;gap:17px}nav.open{display:flex}.menu{display:block}.hero:before{width:95vw}.hero:after{width:70vw}section{padding:68px 0}summary{padding:19px;font-size:1.12rem}.content{padding:0 19px 22px 55px}.home-note{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#home">SIMPLY FOZELATUN</a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">MENU</button>
+  <nav id="nav"><a href="#home">Home</a><a href="#chapters">Explore</a><a href="#goodbye">A Note</a></nav>
+</header>
+
+<section class="hero" id="home" style="border:0">
+  <div class="hero-content">
+    <div class="eyebrow">A little corner of the universe</div>
+    <h1>Fozelatun Ahmed</h1>
+    <div class="tagline">Simply Fozelatun</div>
+    <p>Hello, and welcome to my little world. I’m Fozelatun — a student who loves quiet moments, beautiful stories, and the little things that make life special. This is a small collection of the places, people, and dreams that are part of me.</p>
+    <a class="enter" href="#chapters">Explore my world&nbsp; ↓</a>
+  </div>
+  <div class="scroll">SCROLL TO DISCOVER</div>
+</section>
+
+<main>
+<section id="chapters">
+  <div class="section-no">01 / Open a chapter</div>
+  <h2>Little details, different chapters.</h2>
+  <p class="intro">Tap any title below to open it. Every chapter holds a little piece of my life.</p>
+  <div class="accordion-list">
+    <details>
+      <summary><span class="summary-left"><span class="index">01</span><span>My Address<span class="hint">The places I call home</span></span></span></summary>
+      <div class="content">
+        <p><strong>Permanent address:</strong> Shibganj, Chapainawabganj, Bangladesh.</p>
+        <p><strong>Present address:</strong> Rajshahi, Bangladesh.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="summary-left"><span class="index">02</span><span>My Family<span class="hint">The people closest to my heart</span></span></span></summary>
+      <div class="content">
+        <p>There are <strong>five members</strong> in my family. My father is a businessman, and my mother is a homemaker. I have a younger sister and a younger brother.</p>
+        <p>My family is an important part of my life, and I’m grateful for the love and care we share.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="summary-left"><span class="index">03</span><span>My College<span class="hint">A new chapter in my student life</span></span></span></summary>
+      <div class="content">
+        <p><strong>College:</strong> Rajshahi Cantonment Public School and College</p>
+        <p><strong>Class:</strong> 11</p>
+        <p><strong>Form:</strong> Kadam</p>
+        <p><strong>Roll:</strong> 143</p>
+        <p>College life is a new journey filled with learning, experiences, and memories that I hope to cherish.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="summary-left"><span class="index">04</span><span>My Hobbies<span class="hint">The little things I enjoy</span></span></span></summary>
+      <div class="content">
+        <ul>
+          <li>I love making art and expressing my thoughts creatively.</li>
+          <li>I enjoy reading books and getting lost in their stories.</li>
+          <li>And yes, I really love sleeping too!</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary><span class="summary-left"><span class="index">05</span><span>My Dreams<span class="hint">A simple wish for the future</span></span></span></summary>
+      <div class="content">
+        <p>My dream is to remain an ordinary girl and live a simple, peaceful, and happy life. I want to be myself, enjoy the little moments, and find happiness in the life I create.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="goodbye" class="closing">
+  <div class="section-no">02 / Before you leave</div>
+  <h2>Thank you for visiting.</h2>
+  <p class="intro" style="margin:0 auto">Thank you for opening a few chapters of my little world. I hope you found something warm and meaningful here.</p>
+  <div class="home-note">“A beautiful life does not have to be extraordinary. Sometimes, being yourself and finding joy in simple things is more than enough.”</div>
+  <a class="enter" href="#home">Back to the beginning ↑</a>
+</section>
+</main>
+<footer><strong>SIMPLY FOZELATUN</strong>FOZELATUN AHMED · A LITTLE WORLD OF MY OWN</footer>
+<script>
+const field=document.getElementById('stars');
+for(let i=0;i<82;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';field.appendChild(s)}
+const button=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+button.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body>
+</html>
